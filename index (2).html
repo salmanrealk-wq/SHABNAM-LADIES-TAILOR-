@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0C0C0C">
+<title>Shabnam Ladies Tailor | Karanjade, Panvel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --gold:#C9A84C;--gold2:#E8D5A3;--gold3:#FAF5E8;
+  --ink:#0C0C0C;--ink2:#161616;--ink3:#1E1E1E;
+  --ash:#666;--silk:#F2EDE4;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Josefin Sans',sans-serif;
+  --nav-h:60px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--silk);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ══════════════════════════════
+   NAV — DESKTOP
+══════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:var(--nav-h);
+  background:rgba(12,12,12,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,0.12);
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.05rem;font-style:italic;
+  color:var(--gold);letter-spacing:0.04em;cursor:pointer;flex-shrink:0;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:0.63rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:#555;text-decoration:none;cursor:pointer;
+  transition:color 0.2s;padding-bottom:2px;position:relative;
+}
+.nav-links a.active,.nav-links a:hover{color:var(--gold)}
+.nav-links a.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:1px;background:var(--gold);
+}
+.nav-wa{
+  display:flex;align-items:center;gap:0.5rem;
+  background:var(--gold);color:var(--ink);
+  padding:0.5rem 1.2rem;border:none;cursor:pointer;
+  font-family:var(--sans);font-size:0.6rem;font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;
+  text-decoration:none;transition:background 0.2s;white-space:nowrap;
+}
+.nav-wa:hover{background:var(--gold2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;z-index:400}
+.hamburger span{display:block;width:24px;height:2px;background:var(--gold);transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU DRAWER */
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+  background:rgba(10,10,10,0.98);backdrop-filter:blur(20px);
+  z-index:250;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--serif);font-size:2.2rem;font-style:italic;
+  color:#333;text-decoration:none;cursor:pointer;
+  padding:1rem 2rem;transition:color 0.2s;letter-spacing:0.03em;
+  border-bottom:1px solid #141414;width:100%;text-align:center;
+}
+.mobile-menu a:last-of-type{border-bottom:none}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold)}
+.mobile-menu .mob-wa{
+  margin-top:2rem;
+  background:var(--gold);color:var(--ink);
+  padding:1rem 3rem;font-family:var(--sans);font-size:0.7rem;
+  font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;border:none;
+}
+
+/* ══════════════════════════════
+   PAGES
+══════════════════════════════ */
+.page{display:none;padding-top:var(--nav-h);animation:fadeUp 0.4s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════
+   HOME — HERO
+══════════════════════════════ */
+.hero{
+  min-height:calc(100svh - var(--nav-h));
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:4rem 1.5rem 3rem;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 50% at 50% 58%,rgba(201,168,76,0.08) 0%,transparent 68%),var(--ink);
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(201,168,76,0.07) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.hero-content{position:relative;z-index:2;max-width:640px;width:100%}
+.pill{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  border:1px solid rgba(201,168,76,0.3);
+  padding:0.4rem 1rem;margin-bottom:1.8rem;
+  font-size:0.58rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,12vw,5.8rem);
+  font-weight:300;line-height:1.0;color:var(--silk);
+}
+.hero h1 em{display:block;color:var(--gold);font-style:italic}
+.hero-rule{width:50px;height:1px;background:var(--gold);opacity:0.4;margin:1.4rem auto}
+.hero-tag{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,4vw,1.25rem);
+  color:var(--gold2);margin-bottom:0.4rem;
+}
+.hero-mar{font-size:0.7rem;color:#454545;margin-bottom:2.5rem;letter-spacing:0.04em;line-height:1.6}
+.cta-row{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap}
+.btn-p{
+  background:var(--gold);color:var(--ink);border:none;
+  padding:0.9rem 1.8rem;font-family:var(--sans);font-size:0.63rem;
+  font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.4rem;
+}
+.btn-p:hover,.btn-p:active{background:var(--gold2)}
+.btn-o{
+  background:transparent;color:var(--gold);
+  border:1px solid rgba(201,168,76,0.45);
+  padding:0.9rem 1.8rem;font-family:var(--sans);font-size:0.63rem;
+  font-weight:400;letter-spacing:0.18em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;
+}
+.btn-o:hover,.btn-o:active{border-color:var(--gold);background:rgba(201,168,76,0.07)}
+
+/* STATS */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid #1a1a1a;
+}
+.stat{
+  padding:1.8rem 0.8rem;text-align:center;
+  border-right:1px solid #1a1a1a;transition:background 0.2s;
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.3rem);
+  font-weight:300;color:var(--gold);display:block;line-height:1;
+}
+.stat-l{font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:#444;margin-top:0.4rem;line-height:1.4}
+
+/* MARQUEE */
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid #161616;border-bottom:1px solid #161616;
+  padding:0.85rem 0;background:#090909;
+}
+.marquee-track{display:flex;width:max-content;animation:ticker 28s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{
+  font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:#2e2e2e;white-space:nowrap;padding:0 1.8rem;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.mq-dot{color:var(--gold);font-size:0.55rem}
+
+/* HOME FEATURES */
+.home-feats{padding:4rem 1.5rem;max-width:920px;margin:0 auto}
+.sec-eyebrow{
+  font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.sec-eyebrow::after{content:'';flex:0 0 28px;height:1px;background:var(--gold);opacity:0.5}
+.sec-h{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  font-weight:300;line-height:1.15;color:var(--silk);margin-bottom:0.9rem;
+}
+.sec-sub{font-size:0.82rem;color:#5a5a5a;line-height:1.9;max-width:520px}
+.feat-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;background:#191919;border:1px solid #191919;margin-top:2.5rem;
+}
+.feat{background:var(--ink2);padding:1.8rem 1.5rem;transition:background 0.2s}
+.feat:active{background:#1e1e1e}
+.feat-ico{font-size:1.3rem;display:block;margin-bottom:0.8rem}
+.feat h3{font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--silk);margin-bottom:0.4rem}
+.feat p{font-size:0.75rem;color:#555;line-height:1.75}
+
+/* FLOATING WA BUTTON */
+.wa-float{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;
+  display:flex;align-items:center;gap:0.5rem;
+  background:#25D366;color:#fff;
+  padding:0.85rem 1.4rem;border-radius:50px;
+  font-family:var(--sans);font-size:0.65rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:0 4px 24px rgba(37,211,102,0.3);
+  transition:all 0.25s;
+}
+.wa-float:hover,.wa-float:active{background:#1ebe5a;transform:translateY(-2px)}
+.wa-float-ico{font-size:1.1rem}
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+.about-wrap{padding:4rem 1.5rem;max-width:920px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.sec-sub-body{font-size:0.82rem;color:#5a5a5a;line-height:1.9;margin-bottom:0.8rem}
+.pillars{list-style:none;margin-top:1.5rem}
+.pillars li{
+  padding:0.75rem 0;border-bottom:1px solid #181818;
+  font-size:0.78rem;color:#777;display:flex;align-items:center;gap:0.8rem;
+}
+.pillars li:last-child{border-bottom:none}
+.pillars li::before{content:'◆';color:var(--gold);font-size:0.45rem;flex-shrink:0}
+.zarina-card{background:var(--ink2);position:relative;overflow:hidden}
+.zc-top{height:3px;background:linear-gradient(90deg,var(--gold),rgba(201,168,76,0.1))}
+.zc-body{padding:2rem 1.8rem}
+.zc-name{
+  font-family:var(--serif);font-size:1.9rem;font-style:italic;
+  color:var(--gold);line-height:1;margin-bottom:0.2rem;
+}
+.zc-role{
+  font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:#3e3e3e;margin-bottom:1.6rem;
+}
+.zc-quote{
+  font-family:var(--serif);font-style:italic;font-size:0.95rem;
+  color:var(--gold2);line-height:1.75;
+  border-left:2px solid rgba(201,168,76,0.4);
+  padding-left:1.1rem;margin-bottom:1.3rem;
+}
+.zc-p{font-size:0.77rem;color:#5e5e5e;line-height:1.85}
+.exp-badge{
+  margin-top:1.6rem;display:flex;align-items:center;gap:1rem;
+  padding-top:1.4rem;border-top:1px solid #222;
+}
+.exp-n{font-family:var(--serif);font-size:2.2rem;color:var(--gold);font-weight:300;flex-shrink:0}
+.exp-label{font-size:0.62rem;color:#444;letter-spacing:0.08em;line-height:1.55}
+
+/* ══════════════════════════════
+   SERVICES
+══════════════════════════════ */
+.serv-wrap{padding:4rem 1.5rem;max-width:920px;margin:0 auto}
+.serv-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:1px;background:#191919;border:1px solid #191919;margin-top:2.5rem;
+}
+.serv-card{background:var(--ink2);padding:1.8rem 1.3rem;transition:background 0.2s}
+.serv-card:active{background:#1e1e1e}
+.serv-ico{font-size:1.2rem;display:block;margin-bottom:0.7rem}
+.serv-card h3{font-family:var(--serif);font-size:0.95rem;font-weight:400;color:var(--silk);margin-bottom:0.3rem}
+.serv-card p{font-size:0.72rem;color:#4e4e4e;line-height:1.7}
+.price-note{
+  margin-top:2.5rem;background:var(--ink2);border:1px solid #222;
+  padding:2rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.price-note h3{font-family:var(--serif);font-size:1.4rem;font-style:italic;color:var(--gold);margin-bottom:0.3rem}
+.price-note p{font-size:0.77rem;color:#555;max-width:360px;line-height:1.7}
+
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
+.contact-wrap{padding:4rem 1.5rem;max-width:920px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.info-block{margin-bottom:1.8rem}
+.info-lbl{
+  font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.4rem;
+}
+.info-val{font-family:var(--serif);font-size:1.1rem;color:var(--silk)}
+.info-sub{font-size:0.72rem;color:#444;margin-top:0.15rem;line-height:1.5}
+.wa-big{
+  display:flex;align-items:center;gap:0.9rem;
+  background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.2);
+  padding:1.1rem 1.3rem;margin-bottom:2rem;cursor:pointer;
+  text-decoration:none;transition:all 0.25s;
+}
+.wa-big:active{background:rgba(37,211,102,0.14)}
+.wa-ico{font-size:1.4rem;flex-shrink:0}
+.wa-lbl{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:#37d166;margin-bottom:0.2rem}
+.wa-num{font-family:var(--serif);font-size:1.25rem;color:var(--silk)}
+.appt-box{background:var(--ink2);border:1px solid #202020;padding:2rem 1.5rem}
+.appt-box h3{font-family:var(--serif);font-size:1.4rem;font-weight:300;color:var(--gold);margin-bottom:0.25rem}
+.appt-sub{font-size:0.7rem;color:#3e3e3e;margin-bottom:1.8rem}
+.field{margin-bottom:1.2rem}
+.field label{
+  display:block;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:#404040;margin-bottom:0.45rem;
+}
+.field input,.field select,.field textarea{
+  width:100%;background:#0e0e0e;border:1px solid #222;
+  color:var(--silk);padding:0.8rem 1rem;
+  font-family:var(--sans);font-size:0.82rem;
+  outline:none;transition:border-color 0.2s;resize:none;
+  -webkit-appearance:none;border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(201,168,76,0.5)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+.field select option{background:#111}
+.submit-wa{
+  width:100%;background:#25D366;color:#fff;border:none;
+  padding:1rem;font-family:var(--sans);font-size:0.65rem;
+  font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;
+  margin-top:0.5rem;border-radius:0;
+}
+.submit-wa:active{background:#1ebe5a}
+
+/* ══════════════════════════════
+   MARKETING + TAGLINES
+══════════════════════════════ */
+.more-wrap{padding:4rem 1.5rem;max-width:920px;margin:0 auto}
+.tags-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;
+}
+.tag-card{
+  background:var(--ink2);border:1px solid #1e1e1e;
+  padding:1.4rem;transition:border-color 0.2s;
+}
+.tag-card:active{border-color:rgba(201,168,76,0.3)}
+.tag-text{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(0.9rem,3vw,1.1rem);
+  color:var(--silk);margin-bottom:0.4rem;line-height:1.4;
+}
+.tag-use{font-size:0.6rem;color:#3e3e3e;letter-spacing:0.04em;line-height:1.5}
+.mkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.mkt-card{background:var(--ink2);border:1px solid #1e1e1e;padding:1.8rem 1.5rem}
+.mkt-card h3{
+  font-family:var(--serif);font-size:1rem;font-weight:400;
+  color:var(--gold);margin-bottom:0.9rem;padding-bottom:0.7rem;
+  border-bottom:1px solid #1e1e1e;
+}
+.mkt-card ul{list-style:none}
+.mkt-card ul li{
+  font-size:0.74rem;color:#5e5e5e;
+  padding:0.45rem 0;border-bottom:1px solid #141414;
+  display:flex;gap:0.6rem;align-items:flex-start;line-height:1.6;
+}
+.mkt-card ul li:last-child{border-bottom:none}
+.mkt-card ul li::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:0.05rem}
+.google-desc{
+  background:var(--ink2);border:1px solid #1e1e1e;padding:1.8rem;margin-top:1.5rem;
+  grid-column:1/-1;
+}
+.google-desc h3{
+  font-family:var(--serif);font-size:1rem;color:var(--gold);
+  margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid #1e1e1e;
+}
+.google-desc p{font-size:0.78rem;color:#5a5a5a;line-height:1.9}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{
+  background:#060606;border-top:1px solid #161616;
+  padding:3rem 1.5rem;text-align:center;
+  padding-bottom:5rem;
+}
+.f-logo{font-family:var(--serif);font-size:1.4rem;font-style:italic;color:var(--gold);margin-bottom:0.5rem}
+.f-line{font-size:0.63rem;color:#2e2e2e;letter-spacing:0.07em;margin-bottom:0.3rem;line-height:1.6}
+.f-wa-link{
+  display:inline-flex;align-items:center;gap:0.5rem;margin-top:1rem;
+  color:#37d166;font-size:0.63rem;letter-spacing:0.12em;text-decoration:none;
+  text-transform:uppercase;transition:opacity 0.2s;
+}
+.f-wa-link:hover{opacity:0.7}
+
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════════════ */
+@media(max-width:768px){
+  :root{--nav-h:56px}
+
+  /* Nav mobile */
+  .nav-links,.nav-wa{display:none}
+  .hamburger{display:flex}
+
+  /* Stats 2x2 */
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .stat{border-right:none;border-bottom:1px solid #1a1a1a}
+  .stat:nth-child(1),.stat:nth-child(3){border-right:1px solid #1a1a1a}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+
+  /* Hero */
+  .hero{padding:3rem 1.2rem 2.5rem;min-height:calc(100svh - 56px)}
+  .pill{font-size:0.52rem;padding:0.35rem 0.8rem;margin-bottom:1.4rem}
+
+  /* Features 1 col on very small, 2 on medium */
+  .feat-grid{grid-template-columns:1fr}
+
+  /* About stacked */
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+
+  /* Services */
+  .serv-grid{grid-template-columns:repeat(2,1fr)}
+  .price-note{flex-direction:column}
+
+  /* Contact stacked */
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+
+  /* Taglines stacked */
+  .tags-grid{grid-template-columns:1fr}
+  .tag-card:nth-child(5){grid-column:unset}
+
+  /* Marketing stacked */
+  .mkt-grid{grid-template-columns:1fr}
+  .google-desc{grid-column:unset}
+
+  /* Section padding */
+  .home-feats,.about-wrap,.serv-wrap,.contact-wrap,.more-wrap{padding:3rem 1.2rem}
+
+  /* Floating WA button */
+  .wa-float{
+    bottom:1rem;right:1rem;
+    padding:0.75rem 1.2rem;font-size:0.6rem;
+  }
+}
+
+@media(max-width:400px){
+  .feat-grid{grid-template-columns:1fr}
+  .serv-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.6rem}
+  .cta-row{flex-direction:column;align-items:center}
+  .btn-p,.btn-o{width:100%;justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="go('home')">Shabnam ✦ Ladies Tailor</div>
+  <ul class="nav-links">
+    <li><a onclick="go('home')" id="nl-home" class="active">Home</a></li>
+    <li><a onclick="go('about')" id="nl-about">About</a></li>
+    <li><a onclick="go('services')" id="nl-services">Services</a></li>
+    <li><a onclick="go('contact')" id="nl-contact">Contact</a></li>
+    <li><a onclick="go('marketing')" id="nl-marketing">More</a></li>
+  </ul>
+  <a class="nav-wa" href="https://wa.me/917045988411?text=Hello%20Shabnam%20Ladies%20Tailor!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank">💬 WhatsApp Us</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="go('home');closeMenu()" id="ml-home" class="active">Home</a>
+  <a onclick="go('about');closeMenu()" id="ml-about">About</a>
+  <a onclick="go('services');closeMenu()" id="ml-services">Services</a>
+  <a onclick="go('contact');closeMenu()" id="ml-contact">Contact</a>
+  <a onclick="go('marketing');closeMenu()" id="ml-marketing">More</a>
+  <a class="mob-wa" href="https://wa.me/917045988411?text=Hello%20Shabnam%20Ladies%20Tailor!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank">💬 WhatsApp Us</a>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/917045988411?text=Hello%20Shabnam%20Ladies%20Tailor!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank">
+  <span class="wa-float-ico">💬</span> Book Now
+</a>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+      <div class="pill">✦ Since 2012 · Karanjade, Panvel</div>
+      <h1>Shabnam<em>Ladies Tailor</em></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-tag">"Har Kapde Mein, Aapki Pehchaan"</p>
+      <p class="hero-mar">प्रत्येक कपड्यात, तुमची ओळख<br>In Every Outfit, Your Identity</p>
+      <div class="cta-row">
+        <a class="btn-p" href="https://wa.me/917045988411?text=Hello!%20I%20want%20to%20book%20an%20appointment%20at%20Shabnam%20Ladies%20Tailor." target="_blank">📲 Book on WhatsApp</a>
+        <button class="btn-o" onclick="go('services')">View Services</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-n">12+</span><div class="stat-l">Years of Excellence</div></div>
+    <div class="stat"><span class="stat-n">19+</span><div class="stat-l">Years Master Experience</div></div>
+    <div class="stat"><span class="stat-n">1000+</span><div class="stat-l">Happy Customers</div></div>
+    <div class="stat"><span class="stat-n">10–10</span><div class="stat-l">Open Daily</div></div>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="mq-item"><span class="mq-dot">✦</span>Perfect Fitting Guarantee</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Saree Blouses</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Salwar Suits</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Lehengas</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Latest Designs</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Affordable Rates</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Gowns & Frocks</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Western Wear</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Online Booking</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Perfect Fitting Guarantee</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Saree Blouses</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Salwar Suits</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Lehengas</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Latest Designs</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Affordable Rates</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Gowns & Frocks</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Western Wear</div>
+      <div class="mq-item"><span class="mq-dot">✦</span>Online Booking</div>
+    </div>
+  </div>
+
+  <div class="home-feats">
+    <div class="sec-eyebrow">Why Choose Us</div>
+    <h2 class="sec-h">Premium Tailoring.<br>Affordable Rates.</h2>
+    <p class="sec-sub">From traditional ethnic elegance to modern western style — Shabnam Ladies Tailor brings your vision to life with expert craftsmanship and a guaranteed perfect fit.</p>
+    <p style="font-family:var(--serif);font-style:italic;color:#383838;font-size:0.9rem;margin-top:0.6rem;">आपल्या मापाचे कपडे, आमच्या हातांनी.</p>
+    <div class="feat-grid">
+      <div class="feat"><span class="feat-ico">✂️</span><h3>Perfect Fitting Guarantee</h3><p>Every garment stitched to your exact measurements. If it doesn't fit right, we fix it — no questions asked.</p></div>
+      <div class="feat"><span class="feat-ico">✨</span><h3>Latest Designs</h3><p>From bridal lehengas to trendy co-ords — your outfit will always turn heads.</p></div>
+      <div class="feat"><span class="feat-ico">💛</span><h3>Affordable Rates</h3><p>Premium quality tailoring at prices that are easy on your pocket. Sab ke liye.</p></div>
+      <div class="feat"><span class="feat-ico">📲</span><h3>WhatsApp Booking</h3><p>Book your appointment directly on WhatsApp — simple, fast, convenient. No waiting.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div id="about" class="page">
+  <div class="about-wrap">
+    <div class="about-grid">
+      <div>
+        <div class="sec-eyebrow">Our Story</div>
+        <h2 class="sec-h">Stitching Dreams<br><em style="color:var(--gold);font-style:italic">Since 2012.</em></h2>
+        <p class="sec-sub-body">Shabnam Ladies Tailor was founded in 2012 with one belief — every woman deserves clothes that fit perfectly and make her feel confident. Located in Karanjade, Sector 4, near Sector 4 Market, Panvel, we have grown into the area's most trusted tailoring destination.</p>
+        <p class="sec-sub-body">आम्ही फक्त कपडे शिवत नाही — आम्ही आत्मविश्वास शिवतो.<br><span style="font-size:0.72rem;color:#383838">We don't just stitch clothes — we stitch confidence.</span></p>
+        <ul class="pillars">
+          <li>Perfect fitting guaranteed on every garment</li>
+          <li>Traditional & modern designs — both expertly done</li>
+          <li>Affordable rates for all budgets</li>
+          <li>Online appointment booking via WhatsApp</li>
+          <li>Open daily 10 AM to 10 PM — no holidays</li>
+          <li>12+ years of trusted service in Panvel</li>
+          <li>Near Sector 4 Market, Karanjade — easy to find</li>
+        </ul>
+      </div>
+      <div>
+        <div class="zarina-card">
+          <div class="zc-top"></div>
+          <div class="zc-body">
+            <div class="zc-name">Zarina Ji</div>
+            <div class="zc-role">Master Tailor · Founder · Expert Since 2006</div>
+            <div class="zc-quote">"Meri har sil mein aapki khushi basi hai."<br><span style="font-size:0.7rem;font-style:normal;font-family:var(--sans);color:#3a3a3a">"In every stitch, your happiness lives."</span></div>
+            <p class="zc-p">With over 19 years of tailoring expertise since 2006, Zarina Ji brings unmatched skill to every garment. Her deep knowledge of fabrics, cuts, and body types ensures each piece fits perfectly. She has earned the love of hundreds of families across Panvel and Karanjade.</p>
+            <div class="exp-badge">
+              <div class="exp-n">19+</div>
+              <div class="exp-label">Years of Master<br>Tailoring Experience<br><span style="color:#2e2e2e">Since 2006</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<div id="services" class="page">
+  <div class="serv-wrap">
+    <div class="sec-eyebrow">What We Stitch</div>
+    <h2 class="sec-h">All Types of Ladies<br>Clothes — Traditional & Modern</h2>
+    <p class="sec-sub">Whatever you imagine, we stitch it. From classic ethnic wear to the latest western trends — all at affordable rates with a perfect fit guarantee.<br><span style="font-family:var(--serif);font-style:italic;color:#383838">सर्व प्रकारचे महिला कपडे</span></p>
+    <div class="serv-grid">
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Saree Blouses</h3><p>Designer, back-neck, sleeveless, full sleeve — any style stitched perfectly.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Salwar Suits</h3><p>Churidar, Patiala, Anarkali — tailored to flatter your figure.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Lehengas</h3><p>Wedding, festival, or party — we craft lehengas that steal the show.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Gowns & Frocks</h3><p>Evening gowns, party frocks, kids frocks — modern cuts, premium finish.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Kurtis & Kurtas</h3><p>Casual, office-ready, or festive — stylish and comfortable.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Western Wear</h3><p>Tops, shirts, skirts, dresses, co-ords — latest fashion, your measurements.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Alterations</h3><p>Resize, shorten, repair — breathe new life into old favourites.</p></div>
+      <div class="serv-card"><span class="serv-ico">🪡</span><h3>Bridal & Special</h3><p>Premium care and faster turnaround for your most important occasions.</p></div>
+    </div>
+    <div class="price-note">
+      <div>
+        <h3>Affordable for Everyone ✦</h3>
+        <p>Visit us near Sector 4 Market, Karanjade, or WhatsApp to know rates for any garment.</p>
+      </div>
+      <a class="btn-p" href="https://wa.me/917045988411?text=Hello!%20I%20want%20to%20know%20the%20stitching%20rates%20at%20Shabnam%20Ladies%20Tailor." target="_blank">📲 Ask for Rates</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div id="contact" class="page">
+  <div class="contact-wrap">
+    <div class="sec-eyebrow">Visit or Book</div>
+    <h2 class="sec-h" style="margin-bottom:2.5rem">Get in Touch</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="info-block">
+          <div class="info-lbl">Address</div>
+          <div class="info-val">Sarvoday Angan, Sector 4</div>
+          <div class="info-sub">Karanjade, Panvel · Near Sector 4 Market</div>
+        </div>
+        <div class="info-block">
+          <div class="info-lbl">Timings</div>
+          <div class="info-val">10:00 AM – 10:00 PM</div>
+          <div class="info-sub">Open Daily · सातही दिवस · 7 Days a Week</div>
+        </div>
+        <div class="info-block">
+          <div class="info-lbl">Master Tailor</div>
+          <div class="info-val">Zarina Ji</div>
+          <div class="info-sub">19+ Years Expert · Since 2006</div>
+        </div>
+        <div class="info-block">
+          <div class="info-lbl">Shop Since</div>
+          <div class="info-val">2012</div>
+          <div class="info-sub">12+ Years of Trusted Tailoring in Panvel</div>
+        </div>
+        <a class="wa-big" href="https://wa.me/917045988411?text=Hello%20Shabnam%20Ladies%20Tailor!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank">
+          <span class="wa-ico">💬</span>
+          <div>
+            <div class="wa-lbl">WhatsApp Directly</div>
+            <div class="wa-num">7045988411</div>
+          </div>
+        </a>
+      </div>
+      <div class="appt-box">
+        <h3>Book Appointment</h3>
+        <p class="appt-sub">Fill in your details — WhatsApp opens with everything pre-filled ✓</p>
+        <div class="field"><label>Your Name</label><input type="text" id="f-name" placeholder="Aapka naam..."></div>
+        <div class="field"><label>Phone Number</label><input type="tel" id="f-phone" placeholder="WhatsApp number"></div>
+        <div class="field"><label>Service Required</label>
+          <select id="f-service">
+            <option value="Saree Blouse">Saree Blouse</option>
+            <option value="Salwar Suit">Salwar Suit</option>
+            <option value="Lehenga">Lehenga</option>
+            <option value="Gown / Frock">Gown / Frock</option>
+            <option value="Kurti / Kurta">Kurti / Kurta</option>
+            <option value="Western Wear">Western Wear</option>
+            <option value="Alteration / Repair">Alteration / Repair</option>
+            <option value="Bridal Wear">Bridal Wear</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Preferred Date</label><input type="date" id="f-date"></div>
+        <div class="field"><label>Special Request (optional)</label><textarea rows="2" id="f-note" placeholder="Koi special design ya request..."></textarea></div>
+        <button class="submit-wa" onclick="bookWA()">💬 Confirm via WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MORE (TAGLINES + MARKETING) ═══════════════ -->
+<div id="marketing" class="page">
+  <div class="more-wrap">
+
+    <!-- TAGLINES -->
+    <div class="sec-eyebrow">Brand Taglines</div>
+    <h2 class="sec-h">5 Tagline Options</h2>
+    <p class="sec-sub">Choose one for your visiting card, WhatsApp status, Instagram bio, and shop board.</p>
+    <div class="tags-grid">
+      <div class="tag-card">
+        <div class="tag-text">"Har Kapde Mein, Aapki Pehchaan"</div>
+        <div class="tag-use">★ Recommended · Best for all platforms</div>
+      </div>
+      <div class="tag-card">
+        <div class="tag-text">"Where Every Stitch Tells Your Story"</div>
+        <div class="tag-use">Premium English tone · Great for Instagram</div>
+      </div>
+      <div class="tag-card">
+        <div class="tag-text">"Perfect Fit. Perfect You."</div>
+        <div class="tag-use">Short & punchy · Visiting cards, WhatsApp</div>
+      </div>
+      <div class="tag-card">
+        <div class="tag-text">"Panvel ki Pasandida Tailor"</div>
+        <div class="tag-use">Local identity · Best for hoardings</div>
+      </div>
+      <div class="tag-card">
+        <div class="tag-text">"आपल्या स्वप्नातील कपडे, आमच्या हातांनी"</div>
+        <div class="tag-use">Marathi · Perfect for local Panvel audience</div>
+      </div>
+    </div>
+
+    <!-- MARKETING IDEAS -->
+    <div class="sec-eyebrow" style="margin-top:3.5rem">Marketing Strategy</div>
+    <h2 class="sec-h">Grow Your Business<br>in Panvel</h2>
+    <div class="mkt-grid">
+      <div class="mkt-card">
+        <h3>📱 Digital (Free)</h3>
+        <ul>
+          <li>WhatsApp Broadcast to customers — send festival offers & new designs</li>
+          <li>Instagram Reels with #Panvel #Karanjade hashtags — free reach</li>
+          <li>Join Panvel ladies Facebook groups — post your work</li>
+          <li>Google Business listing with your best photos</li>
+          <li>Add your shop on Google Maps with correct address</li>
+          <li>Post Before & After photos on WhatsApp Status daily</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <h3>🏘️ Offline (Hyperlocal)</h3>
+        <ul>
+          <li>Distribute visiting cards at Sector 4 Market shops</li>
+          <li>A-frame board outside shop with WhatsApp number</li>
+          <li>Referral offer — "Friend ko bhejo, discount pao"</li>
+          <li>Festival banners before Navratri, Eid, Diwali, Ganpati</li>
+          <li>Tie-up with nearby beauty parlours for cross-referrals</li>
+          <li>Free alteration for first-time customers to build trust</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <h3>📸 10 Instagram Post Ideas</h3>
+        <ul>
+          <li>Before & After reveal — fabric to finished outfit</li>
+          <li>Customer testimonial with their happy photo</li>
+          <li>Blouse design of the week — 3 styles, ask audience to vote</li>
+          <li>Festival special — "Book before the rush!" urgency post</li>
+          <li>Tip Tuesday — "How to take measurements at home"</li>
+          <li>Shop tour Reel — show process, fabrics, stitching</li>
+          <li>Trending style post — "Want this? WhatsApp us!"</li>
+          <li>Meet Zarina Ji — her story, 19 years of craft</li>
+          <li>Deadline reminder — "Function in 2 weeks? Book now!"</li>
+          <li>Panvel shoutout — tag Karanjade, New Panvel, Khanda Colony</li>
+        </ul>
+      </div>
+      <div class="google-desc">
+        <h3>🔍 Google Business Description (Ready to Copy)</h3>
+        <p>Shabnam Ladies Tailor is a trusted ladies tailoring shop in Karanjade, Panvel, serving customers since 2012. Under the expert guidance of Master Tailor Zarina Ji — with 19+ years of experience since 2006 — we specialise in all types of ladies garments: saree blouses, salwar suits, lehengas, gowns, western wear and more. We offer a perfect fitting guarantee, latest designs, and affordable rates. Located near Sector 4 Market, Sarvoday Angan, Karanjade. Open daily 10 AM to 10 PM. Book your appointment on WhatsApp: 7045988411.</p>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM BIO -->
+    <div style="background:var(--ink2);border:1px solid #1e1e1e;padding:1.8rem;margin-top:1.5rem">
+      <h3 style="font-family:var(--serif);font-size:1rem;color:var(--gold);margin-bottom:0.9rem;padding-bottom:0.7rem;border-bottom:1px solid #1e1e1e">📲 Instagram Bio (Ready to Copy)</h3>
+      <p style="font-family:monospace;font-size:0.78rem;color:#888;line-height:2;background:#0e0e0e;padding:1.2rem;border:1px solid #1a1a1a">
+        ✂️ Shabnam Ladies Tailor<br>
+        👗 All Ladies Clothes | Traditional + Modern<br>
+        ✨ Perfect Fit Guarantee | Latest Designs<br>
+        📍 Karanjade, Sector 4, Near Sector 4 Market, Panvel<br>
+        🕙 10 AM – 10 PM | Daily<br>
+        📞 Call/WhatsApp: 7045988411<br>
+        👇 Book Your Appointment ↓
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Shabnam Ladies Tailor</div>
+  <div class="f-line">Sarvoday Angan, Sector 4, Karanjade, Panvel · Near Sector 4 Market</div>
+  <div class="f-line">Open Daily · 10 AM – 10 PM · Est. 2012 · Zarina Ji (Expert Since 2006)</div>
+  <a class="f-wa-link" href="https://wa.me/917045988411?text=Hello%20Shabnam%20Ladies%20Tailor!" target="_blank">💬 7045988411 · Chat on WhatsApp</a>
+</footer>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  ['home','about','services','contact','marketing'].forEach(n=>{
+    const d=document.getElementById('nl-'+n);
+    const m=document.getElementById('ml-'+n);
+    if(d)d.classList.remove('active');
+    if(m)m.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  const d=document.getElementById('nl-'+id);
+  const m=document.getElementById('ml-'+id);
+  if(d)d.classList.add('active');
+  if(m)m.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu(){
+  const h=document.getElementById('hamburger');
+  const m=document.getElementById('mobileMenu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function bookWA(){
+  const name=document.getElementById('f-name').value.trim()||'(Name not provided)';
+  const phone=document.getElementById('f-phone').value.trim()||'(Phone not provided)';
+  const service=document.getElementById('f-service').value;
+  const date=document.getElementById('f-date').value||'Flexible';
+  const note=document.getElementById('f-note').value.trim()||'None';
+  const msg=`Hello Shabnam Ladies Tailor! 🙏\n\nI would like to book an appointment.\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n👗 Service: ${service}\n📅 Preferred Date: ${date}\n📝 Special Request: ${note}\n\nKindly confirm my appointment. Thank you!`;
+  window.open('https://wa.me/917045988411?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
